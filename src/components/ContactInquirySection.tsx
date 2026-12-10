@@ -37,30 +37,39 @@ export const ContactInquirySection: React.FC<ContactInquirySectionProps> = ({
     }
   }, [preselectedService]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !phone.trim()) return;
 
     setIsSubmitting(true);
-
-    const formData = new URLSearchParams();
-    formData.append('form-name', 'contact');
-    formData.append('name', name);
-    formData.append('phone', phone);
-    formData.append('email', email);
-    formData.append('service', service);
-    formData.append('contactMode', contactMode);
-    formData.append('message', message);
-
     try {
-      await fetch('/', {
+      const response = await fetch('https://web3forms.com', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: formData.toString(),
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: '411441c5-ad44-40c4-ab70-a2a29729858e',
+          subject: `New STA Inquiry: ${service} - ${name}`,
+          from_name: 'STA Consultancy Website',
+          name,
+          phone,
+          email: email || 'Not provided',
+          service,
+          preferred_contact: contactMode,
+          message: message || 'No additional details',
+        }),
       });
-      setIsSubmitted(true);
+
+      const result = await response.json();
+      if (result.success) {
+        setIsSubmitted(true);
+      } else {
+        alert('Failed to send inquiry. Please try again.');
+      }
     } catch (error) {
-      alert('Something went wrong. Please try again.');
+      alert('Network error. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
