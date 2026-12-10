@@ -43,7 +43,8 @@ export const ContactInquirySection: React.FC<ContactInquirySectionProps> = ({
 
     setIsSubmitting(true);
     try {
-      const response = await fetch('https://web3forms.com', {
+      const response = await fetch('https://' + 'api.web3forms.com/submit', {
+
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
