@@ -230,7 +230,7 @@ export const ContactInquirySection: React.FC<ContactInquirySectionProps> = ({
 
             <div className="space-y-3">
               <a
-                href="tel:7989922049"
+                href="tel:9606019446"
                 className="p-3.5 rounded-xl bg-[#0D121B] border border-slate-800 hover:border-cyan-500/50 flex items-center justify-between transition-all group cursor-pointer"
               >
                 <div className="flex items-center gap-3">
@@ -239,14 +239,14 @@ export const ContactInquirySection: React.FC<ContactInquirySectionProps> = ({
                   </div>
                   <div>
                     <p className="text-xs font-semibold text-white group-hover:text-cyan-300">Call Directly</p>
-                    <p className="text-[11px] text-slate-400 font-mono mt-0.5">+91 7989922049</p>
+                    <p className="text-[11px] text-slate-400 font-mono mt-0.5">+91 9606019446</p>
                   </div>
                 </div>
                 <span className="text-[11px] text-cyan-400 font-semibold group-hover:underline">Call Now →</span>
               </a>
 
               <a
-                href="https://wa.me/917989922049?text=Hello%20STA%20Team,%20I%20would%20like%20to%20inquire%20about%20your%20taxation%20and%20accounting%20services%20for%20FY%202026-27."
+                href="https://wa.me/919606019446?text=Hello%20STA%20Team,%20I%20would%20like%20to%20inquire%20about%20your%20taxation%20and%20accounting%20services%20for%20FY%202026-27."
                 target="_blank"
                 rel="noreferrer"
                 className="p-3.5 rounded-xl bg-[#0D121B] border border-slate-800 hover:border-[#25D366]/50 flex items-center justify-between transition-all group cursor-pointer"
@@ -257,7 +257,7 @@ export const ContactInquirySection: React.FC<ContactInquirySectionProps> = ({
                   </div>
                   <div>
                     <p className="text-xs font-semibold text-white group-hover:text-[#25D366]">WhatsApp Chat</p>
-                    <p className="text-[11px] text-slate-400 font-mono mt-0.5">+91 7989922049</p>
+                    <p className="text-[11px] text-slate-400 font-mono mt-0.5">+91 9606019446</p>
                   </div>
                 </div>
                 <span className="text-[11px] text-[#25D366] font-semibold group-hover:underline">Message →</span>

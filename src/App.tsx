@@ -100,11 +100,11 @@ export default function App() {
           {/* Quick Call Action */}
           <div className="hidden md:flex items-center gap-3">
             <a
-              href="tel:7989922049"
+              href="tel:9606019446"
               className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#121824] hover:bg-[#161F2E] border border-slate-700/80 text-cyan-400 text-xs font-mono font-semibold transition-all shadow-sm"
             >
               <Phone className="w-3.5 h-3.5" />
-              <span>+91 7989922049</span>
+              <span>+91 9606019446</span>
             </a>
           </div>
         </div>
@@ -154,7 +154,7 @@ export default function App() {
                   </button>
 
                   <a
-                    href="https://wa.me/917989922049?text=Hello%20STA%20Team,%20I%20would%20like%20to%20consult%20regarding%20taxation%20and%20accounting%20services%20for%20FY%202026-27."
+                    href="https://wa.me/919606019446?text=Hello%20STA%20Team,%20I%20would%20like%20to%20consult%20regarding%20taxation%20and%20accounting%20services%20for%20FY%202026-27."
                     target="_blank"
                     rel="noreferrer"
                     className="px-4 py-3 rounded-xl bg-[#25D366]/10 hover:bg-[#25D366]/20 border border-[#25D366]/30 text-[#25D366] font-semibold text-xs flex items-center gap-2 transition-colors cursor-pointer"
@@ -413,8 +413,8 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-4 font-mono text-[11px]">
-            <a href="tel:7989922049" className="text-slate-300 hover:text-cyan-400 transition-colors">
-              Phone: +91 7989922049
+            <a href="tel:9606019446" className="text-slate-300 hover:text-cyan-400 transition-colors">
+              Phone: +91 9606019446
             </a>
             <span className="text-slate-700">•</span>
             <a href="mailto:staconsultancyservices@gmail.com" className="text-slate-300 hover:text-cyan-400 transition-colors">

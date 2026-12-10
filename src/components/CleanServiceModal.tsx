@@ -75,7 +75,7 @@ export const CleanServiceModal: React.FC<CleanServiceModalProps> = ({
         {/* Footer Actions */}
         <div className="p-4 bg-[#0D121B] border-t border-slate-800 flex items-center justify-between gap-3">
           <a
-            href="tel:7989922049"
+            href="tel:9606019446"
             className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition-colors"
           >
             <Phone className="w-3.5 h-3.5 text-cyan-400" />
