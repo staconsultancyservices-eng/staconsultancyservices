@@ -37,44 +37,42 @@ export const ContactInquirySection: React.FC<ContactInquirySectionProps> = ({
     }
   }, [preselectedService]);
 
-   const handleSubmit = async (e: React.FormEvent) => {
+   const form = document.getElementById('form');
+const submitBtn = form.querySelector('button[type="submit"]');
+
+form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!name.trim() || !phone.trim()) return;
 
-    setIsSubmitting(true);
+    const formData = new FormData(form);
+    formData.append("access_key", "411441c5-ad44-40c4-ab70-a2a29729858e");
+
+    const originalText = submitBtn.textContent;
+
+    submitBtn.textContent = "Sending...";
+    submitBtn.disabled = true;
+
     try {
-      const response = await fetch('https://' + 'api.web3forms.com/submit', {
+        const response = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            body: formData
+        });
 
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          access_key: '411441c5-ad44-40c4-ab70-a2a29729858e',
-          subject: `New STA Inquiry: ${service} - ${name}`,
-          from_name: 'STA Consultancy Website',
-          name,
-          phone,
-          email: email || 'Not provided',
-          service,
-          preferred_contact: contactMode,
-          message: message || 'No additional details',
-        }),
-      });
+        const data = await response.json();
 
-      const result = await response.json();
-      if (result.success) {
-        setIsSubmitted(true);
-      } else {
-        alert('Failed to send inquiry. Please try again.');
-      }
+        if (response.ok) {
+            alert("Success! Your message has been sent.");
+            form.reset();
+        } else {
+            alert("Error: " + data.message);
+        }
+
     } catch (error) {
-      alert('Network error. Please try again.');
+        alert("Something went wrong. Please try again.");
     } finally {
-      setIsSubmitting(false);
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
     }
-  };
+});
 
   return (
     <section id={id} className="scroll-mt-16 space-y-8">
