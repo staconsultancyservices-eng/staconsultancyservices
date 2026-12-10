@@ -37,15 +37,33 @@ export const ContactInquirySection: React.FC<ContactInquirySectionProps> = ({
     }
   }, [preselectedService]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !phone.trim()) return;
 
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+
+    const formData = new URLSearchParams();
+    formData.append('form-name', 'contact');
+    formData.append('name', name);
+    formData.append('phone', phone);
+    formData.append('email', email);
+    formData.append('service', service);
+    formData.append('contactMode', contactMode);
+    formData.append('message', message);
+
+    try {
+      await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: formData.toString(),
+      });
       setIsSubmitted(true);
-    }, 600);
+    } catch (error) {
+      alert('Something went wrong. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -95,7 +113,15 @@ export const ContactInquirySection: React.FC<ContactInquirySectionProps> = ({
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-5 relative z-10">
+            <form
+              name="contact"
+              method="POST"
+              data-netlify="true"
+              onSubmit={handleSubmit}
+              className="space-y-5 relative z-10"
+            >
+              <input type="hidden" name="form-name" value="contact" />
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-slate-300 mb-1.5">
@@ -103,6 +129,7 @@ export const ContactInquirySection: React.FC<ContactInquirySectionProps> = ({
                   </label>
                   <input
                     type="text"
+                    name="name"
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
@@ -117,6 +144,7 @@ export const ContactInquirySection: React.FC<ContactInquirySectionProps> = ({
                   </label>
                   <input
                     type="tel"
+                    name="phone"
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
@@ -133,6 +161,7 @@ export const ContactInquirySection: React.FC<ContactInquirySectionProps> = ({
                   </label>
                   <input
                     type="email"
+                    name="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@business.com"
@@ -145,6 +174,7 @@ export const ContactInquirySection: React.FC<ContactInquirySectionProps> = ({
                     Service Required
                   </label>
                   <select
+                    name="service"
                     value={service}
                     onChange={(e) => setService(e.target.value)}
                     className="w-full px-3.5 py-2.5 bg-[#0C111A] border border-slate-700/80 rounded-xl text-white text-xs focus:outline-none focus:border-cyan-400 transition-colors"
@@ -164,6 +194,7 @@ export const ContactInquirySection: React.FC<ContactInquirySectionProps> = ({
                 <label className="block text-xs font-semibold text-slate-300 mb-1.5">
                   Preferred Mode of Contact
                 </label>
+                <input type="hidden" name="contactMode" value={contactMode} />
                 <div className="grid grid-cols-3 gap-2">
                   {(['WhatsApp', 'Call', 'Email'] as const).map((mode) => (
                     <button
@@ -176,144 +207,3 @@ export const ContactInquirySection: React.FC<ContactInquirySectionProps> = ({
                           : 'bg-[#0C111A] border-slate-700/60 text-slate-400 hover:text-slate-200'
                       }`}
                     >
-                      {mode === 'WhatsApp' && <MessageSquare className="w-3.5 h-3.5 text-[#25D366]" />}
-                      {mode === 'Call' && <Phone className="w-3.5 h-3.5 text-cyan-400" />}
-                      {mode === 'Email' && <Mail className="w-3.5 h-3.5 text-amber-400" />}
-                      <span>{mode}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                  Message / Details of Requirement
-                </label>
-                <textarea
-                  rows={3}
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Briefly describe your business or tax situation..."
-                  className="w-full px-3.5 py-2.5 bg-[#0C111A] border border-slate-700/80 rounded-xl text-white text-xs placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors resize-none"
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 disabled:opacity-50 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 transition-all cursor-pointer"
-              >
-                {isSubmitting ? (
-                  <span>Submitting...</span>
-                ) : (
-                  <>
-                    <Send className="w-4 h-4" />
-                    <span>Submit Request to STA Team</span>
-                  </>
-                )}
-              </button>
-
-              <p className="text-[11px] text-slate-500 text-center">
-                Your communication is kept confidential. Direct consultation is scheduled based on availability.
-              </p>
-            </form>
-          )}
-        </div>
-
-        {/* Direct Touchpoints (5 cols) */}
-        <div className="lg:col-span-5 space-y-4">
-          <div className="p-6 rounded-2xl bg-[#111724] border border-slate-800 space-y-4">
-            <h3 className="text-base font-bold text-white flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-cyan-400" />
-              <span>Direct Touchpoints</span>
-            </h3>
-
-            <div className="space-y-3">
-              <a
-                href="tel:9606019446"
-                className="p-3.5 rounded-xl bg-[#0D121B] border border-slate-800 hover:border-cyan-500/50 flex items-center justify-between transition-all group cursor-pointer"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400 group-hover:scale-105 transition-transform">
-                    <Phone className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold text-white group-hover:text-cyan-300">Call Directly</p>
-                    <p className="text-[11px] text-slate-400 font-mono mt-0.5">+91 9606019446</p>
-                  </div>
-                </div>
-                <span className="text-[11px] text-cyan-400 font-semibold group-hover:underline">Call Now →</span>
-              </a>
-
-              <a
-                href="https://wa.me/919606019446?text=Hello%20STA%20Team,%20I%20would%20like%20to%20inquire%20about%20your%20taxation%20and%20accounting%20services%20for%20FY%202026-27."
-                target="_blank"
-                rel="noreferrer"
-                className="p-3.5 rounded-xl bg-[#0D121B] border border-slate-800 hover:border-[#25D366]/50 flex items-center justify-between transition-all group cursor-pointer"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-[#25D366]/10 flex items-center justify-center text-[#25D366] group-hover:scale-105 transition-transform">
-                    <MessageSquare className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold text-white group-hover:text-[#25D366]">WhatsApp Chat</p>
-                    <p className="text-[11px] text-slate-400 font-mono mt-0.5">+91 9606019446</p>
-                  </div>
-                </div>
-                <span className="text-[11px] text-[#25D366] font-semibold group-hover:underline">Message →</span>
-              </a>
-
-              <a
-                href="mailto:staconsultancyservices@gmail.com"
-                className="p-3.5 rounded-xl bg-[#0D121B] border border-slate-800 hover:border-amber-500/50 flex items-center justify-between transition-all group cursor-pointer"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-400 group-hover:scale-105 transition-transform">
-                    <Mail className="w-4 h-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold text-white group-hover:text-amber-300">Email Address</p>
-                    <p className="text-[11px] text-slate-400 font-mono mt-0.5 truncate max-w-[190px]">
-                      staconsultancyservices@gmail.com
-                    </p>
-                  </div>
-                </div>
-                <span className="text-[11px] text-amber-400 font-semibold group-hover:underline">Write →</span>
-              </a>
-            </div>
-          </div>
-
-          <div className="p-5 rounded-2xl bg-[#111724] border border-slate-800 space-y-3 text-xs text-slate-300">
-            <div className="flex items-start gap-3">
-              <Clock className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
-              <div>
-                <p className="font-semibold text-white">Consulting Hours</p>
-                <p className="text-slate-400 text-[11px] mt-0.5">Monday – Saturday: 09:30 AM – 07:00 PM</p>
-                <p className="text-[10px] text-cyan-400 mt-0.5">Sunday: Priority for statutory due dates</p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3 pt-3 border-t border-slate-800/80">
-              <MapPin className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
-              <div>
-                <p className="font-semibold text-white">Practice Location</p>
-                <p className="text-slate-400 text-[11px] mt-0.5">Bangalore, Karnataka</p>
-                <p className="text-[10px] text-slate-400">Serving clients Pan-India with online documentation</p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3 pt-3 border-t border-slate-800/80">
-              <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-              <div>
-                <p className="font-semibold text-white">Advisory Assurance</p>
-                <p className="text-slate-400 text-[11px] mt-0.5">
-                  Handled with rigorous compliance to current CBDT & CBIC statutory circulars for FY 2026–27.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
