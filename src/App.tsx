@@ -405,7 +405,7 @@ export default function App() {
             <div className="flex items-center justify-center md:justify-start gap-2">
               <span className="font-bold text-white text-sm">STA Consultancy</span>
               <span className="text-slate-600">|</span>
-              <span className="text-cyan-400 font-mono text-[11px]">Afrid Syed</span>
+              <span className="text-cyan-400 font-mono text-[11px]"></span>
             </div>
             <p className="text-[11px] text-slate-500">
               Taxation, Accounting, GST & Statutory Advisory Services • Financial Year 2026–27

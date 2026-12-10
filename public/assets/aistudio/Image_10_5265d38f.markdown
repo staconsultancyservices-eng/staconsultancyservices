@@ -195,7 +195,7 @@ Visual hierarchy avoids generic diffuse drop shadows, adopting instead a **Tonal
 - **Surface Tier 1 (Level 1 - Cards, Financial Tables):** Surface fill `#FFFFFF` enclosed by a crisp, low-contrast border in `#E2E8F0` (`1px solid`) with a hairline ambient grounding: `0 1px 3px 0 rgba(15, 41, 66, 0.04), 0 1px 2px -1px rgba(15, 41, 66, 0.02)`.
 - **Surface Tier 2 (Level 2 - Hovered Metrics, Active Consultation Drawers):** Boundary border shifts to `#CBD5E1` with an elevated directional drop: `0 8px 16px -4px rgba(15, 41, 66, 0.08), 0 2px 4px -2px rgba(15, 41, 66, 0.04)`.
 - **Surface Tier 3 (Level 3 - Tax Filing Modals, Advisory Dialogs):** `#FFFFFF` surface accompanied by a dense Navy backdrop scrim (`rgba(15, 41, 66, 0.60)`) and structural shadow: `0 20px 25px -5px rgba(15, 41, 66, 0.12), 0 8px 10px -6px rgba(15, 41, 66, 0.06)`.
-- **Trust Strip Inset:** Signature metrics (e.g., "Proprietor: Afrid Syed", "GST Registered Advisory") sit within slightly recessed containers (`#F1F5F9`) with an inset border line (`border-left: 3px solid #C59B27`).
+- **Trust Strip Inset:** Signature metrics (e.g., "Proprietor: ", "GST Registered Advisory") sit within slightly recessed containers (`#F1F5F9`) with an inset border line (`border-left: 3px solid #C59B27`).
 
 ## Shapes
 
@@ -235,4 +235,4 @@ The design system enforces a **Soft Structural (`1`)** shape language. Overly ro
 - **Summary Rows:** Border-top `2px solid #0F2942`, background `#F8FAFC`, font weight `600`.
 
 ### Trust Markers & Credentials Strip
-- Pinned structural container with subtle `#F1F5F9` surface, carrying the proprietor signature badge: "STA Consultancy • Proprietor: Afrid Syed", authenticated by an iconized bronze certification mark and monospaced registration identifiers.
+- Pinned structural container with subtle `#F1F5F9` surface, carrying the proprietor signature badge: "STA Consultancy • Proprietor: ", authenticated by an iconized bronze certification mark and monospaced registration identifiers.
