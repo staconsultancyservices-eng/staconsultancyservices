@@ -2,13 +2,8 @@ import React, { useState } from 'react';
 import {
   Phone,
   Mail,
-  MessageSquare,
-  Clock,
-  ShieldCheck,
   Send,
   CheckCircle2,
-  MapPin,
-  Calendar,
 } from 'lucide-react';
 import { STA_SERVICES } from '../data/accountingData';
 
@@ -37,42 +32,33 @@ export const ContactInquirySection: React.FC<ContactInquirySectionProps> = ({
     }
   }, [preselectedService]);
 
-   const form = document.getElementById('form');
-const submitBtn = form.querySelector('button[type="submit"]');
+  const [submitError, setSubmitError] = useState(false);
 
-form.addEventListener('submit', async (e) => {
-    e.preventDefault();
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (isSubmitting) return;
 
-    const formData = new FormData(form);
-    formData.append("access_key", "411441c5-ad44-40c4-ab70-a2a29729858e");
+    const body = new URLSearchParams();
+    new FormData(event.currentTarget).forEach((value, key) => {
+      if (typeof value === 'string') body.append(key, value);
+    });
 
-    const originalText = submitBtn.textContent;
-
-    submitBtn.textContent = "Sending...";
-    submitBtn.disabled = true;
-
+    setIsSubmitting(true);
+    setSubmitError(false);
     try {
-        const response = await fetch("https://api.web3forms.com/submit", {
-            method: "POST",
-            body: formData
-        });
-
-        const data = await response.json();
-
-        if (response.ok) {
-            alert("Success! Your message has been sent.");
-            form.reset();
-        } else {
-            alert("Error: " + data.message);
-        }
-
-    } catch (error) {
-        alert("Something went wrong. Please try again.");
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body,
+      });
+      if (!response.ok) throw new Error('Inquiry submission failed');
+      setIsSubmitted(true);
+    } catch {
+      setSubmitError(true);
     } finally {
-        submitBtn.textContent = originalText;
-        submitBtn.disabled = false;
+      setIsSubmitting(false);
     }
-});
+  }
 
   return (
     <section id={id} className="scroll-mt-16 space-y-8">
@@ -105,7 +91,7 @@ form.addEventListener('submit', async (e) => {
                 Thank you, <span className="text-white font-semibold">{name}</span>! STA Team has received your inquiry regarding{' '}
                 <span className="text-cyan-400 font-semibold">{service}</span>. We will connect with you via{' '}
                 <span className="text-white font-semibold">{contactMode}</span> at{' '}
-                <span className="text-cyan-400 font-mono font-semibold">{phone}</span> shortly.
+                <span className="text-cyan-400 font-mono font-semibold">{contactMode === 'Email' ? email : phone}</span> shortly.
               </p>
               <div className="pt-4">
                 <button
@@ -124,94 +110,134 @@ form.addEventListener('submit', async (e) => {
             <form
               name="contact"
               method="POST"
-              data-netlify="true"
               onSubmit={handleSubmit}
               className="space-y-5 relative z-10"
             >
               <input type="hidden" name="form-name" value="contact" />
+              <input type="text" name="bot-field" hidden />
+              <fieldset disabled={isSubmitting} className="space-y-5">
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                    Your Name <span className="text-rose-400">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    name="name"
-                    required
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Enter full name"
-                    className="w-full px-3.5 py-2.5 bg-[#0C111A] border border-slate-700/80 rounded-xl text-white text-xs placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors"
-                  />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                      Your Name <span className="text-rose-400">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      name="name"
+                      required
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Enter full name"
+                      className="w-full px-3.5 py-2.5 bg-[#0C111A] border border-slate-700/80 rounded-xl text-white text-xs placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                      Contact Phone Number <span className="text-rose-400">*</span>
+                    </label>
+                    <input
+                      type="tel"
+                      name="phone"
+                      required
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="e.g. 9876543210"
+                      className="w-full px-3.5 py-2.5 bg-[#0C111A] border border-slate-700/80 rounded-xl text-white text-xs font-mono placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors"
+                    />
+                  </div>
                 </div>
 
-                <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                    Contact Phone Number <span className="text-rose-400">*</span>
-                  </label>
-                  <input
-                    type="tel"
-                    name="phone"
-                    required
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="e.g. 9876543210"
-                    className="w-full px-3.5 py-2.5 bg-[#0C111A] border border-slate-700/80 rounded-xl text-white text-xs font-mono placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors"
-                  />
-                </div>
-              </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                      Email Address <span className="text-slate-500 text-[10px]">{contactMode === 'Email' ? '(Required)' : '(Optional)'}</span>
+                    </label>
+                    <input
+                      required={contactMode === 'Email'}
+                      type="email"
+                      name="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="name@business.com"
+                      className="w-full px-3.5 py-2.5 bg-[#0C111A] border border-slate-700/80 rounded-xl text-white text-xs placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors"
+                    />
+                  </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                    Email Address <span className="text-slate-500 text-[10px]">(Optional)</span>
-                  </label>
-                  <input
-                    type="email"
-                    name="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="name@business.com"
-                    className="w-full px-3.5 py-2.5 bg-[#0C111A] border border-slate-700/80 rounded-xl text-white text-xs placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                    Service Required
-                  </label>
-                  <select
-                    name="service"
-                    value={service}
-                    onChange={(e) => setService(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-[#0C111A] border border-slate-700/80 rounded-xl text-white text-xs focus:outline-none focus:border-cyan-400 transition-colors"
-                  >
-                    {STA_SERVICES.map((s) => (
-                      <option key={s.id} value={s.title}>
-                        {s.title}
-                      </option>
-                    ))}
-                    <option value="General Tax Consultation">General Tax Consultation</option>
-                    <option value="Other Advisory">Other Accounting / Compliance</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                  Preferred Mode of Contact
-                </label>
-                <input type="hidden" name="contactMode" value={contactMode} />
-                <div className="grid grid-cols-3 gap-2">
-                  {(['WhatsApp', 'Call', 'Email'] as const).map((mode) => (
-                    <button
-                      key={mode}
-                      type="button"
-                      onClick={() => setContactMode(mode)}
-                      className={`py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer border ${
-                        contactMode === mode
-                          ? 'bg-cyan-500/15 border-cyan-400 text-cyan-300'
-                          : 'bg-[#0C111A] border-slate-700/60 text-slate-400 hover:text-slate-200'
-                      }`}
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                      Service Required
+                    </label>
+                    <select
+                      name="service"
+                      value={service}
+                      onChange={(e) => setService(e.target.value)}
+                      className="w-full px-3.5 py-2.5 bg-[#0C111A] border border-slate-700/80 rounded-xl text-white text-xs focus:outline-none focus:border-cyan-400 transition-colors"
                     >
+                      {STA_SERVICES.map((s) => (
+                        <option key={s.id} value={s.title}>
+                          {s.title}
+                        </option>
+                      ))}
+                      <option value="General Tax Consultation">General Tax Consultation</option>
+                      <option value="Other Advisory">Other Accounting / Compliance</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                    Preferred Mode of Contact
+                  </label>
+                  <input type="hidden" name="contactMode" value={contactMode} />
+                  <div className="grid grid-cols-3 gap-2">
+                    {(['WhatsApp', 'Call', 'Email'] as const).map((mode) => (
+                      <button
+                        key={mode}
+                        type="button"
+                        aria-pressed={contactMode === mode}
+                        onClick={() => setContactMode(mode)}
+                        className={`py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer border ${
+                          contactMode === mode
+                            ? 'bg-cyan-500/15 border-cyan-400 text-cyan-300'
+                            : 'bg-[#0C111A] border-slate-700/60 text-slate-400 hover:text-slate-200'
+                        }`}
+                      >
+                        {mode}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <label className="block text-xs font-semibold text-slate-300">
+                  Message <span className="text-slate-500">(Optional)</span>
+                  <textarea
+                    name="message"
+                    rows={4}
+                    value={message}
+                    onChange={(event) => setMessage(event.target.value)}
+                    className="mt-1.5 w-full rounded-xl border border-slate-700 bg-[#0C111A] px-3.5 py-2.5 text-white"
+                  />
+                </label>
+
+                <button
+                  type="submit"
+                  className="inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-5 py-2.5 text-sm font-semibold text-slate-950 disabled:opacity-70"
+                >
+                  <Send className="h-4 w-4" />
+                  {isSubmitting ? 'Sending…' : 'Send Inquiry'}
+                </button>
+              </fieldset>
+              {submitError && (
+                <p role="alert" className="text-sm text-rose-400">
+                  Your inquiry could not be sent. Please try again.
+                </p>
+              )}
+            </form>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+};
