@@ -12,7 +12,8 @@
   </head>
   
   <body class="bg-[#0A0D14] text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-slate-900">
-    <form name="contact" netlify netlify-honeypot="bot-field" hidden>
+    <form name="contact" method="POST" netlify netlify-honeypot="bot-field" hidden>
+      <input type="text" name="bot-field" />
       <input type="text" name="name" />
       <input type="tel" name="phone" />
       <input type="email" name="email" />
@@ -24,4 +25,3 @@
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-
